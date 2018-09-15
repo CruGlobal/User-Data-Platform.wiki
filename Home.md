@@ -1,4 +1,5 @@
-Welcome to the User-Data-Platform wiki!
+# Welcome to the User Data Platform wiki!
+The **User Data Platform** is the central system of intelligence for _**the Known & Moving Project**_.
 
 This wiki is the main source of documentation for the overall architecture, data structure standards, and best practices.
 
