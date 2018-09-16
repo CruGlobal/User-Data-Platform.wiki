@@ -11,7 +11,7 @@ Here is the latest diagram of the proposed system architecture (still to be upda
 *Anything with a red box around it are outputs, and the diagram starts with the box labeled 'system'.*
 
 ## Up Next:
-* [[Data Collection|1-data-collection.md]]
-* [Data Storage](2-data-storage.md)
-* [Data Processing](3-data-processing.md)
-* [Data Outputs](4-data-outputs.md)
+* [[Data Collection|1-data-collection]]
+* [[Data Storage|2-data-storage]]
+* [[Data Processing|3-data-processing]]
+* [[Data Outputs|4-data-outputs]]
