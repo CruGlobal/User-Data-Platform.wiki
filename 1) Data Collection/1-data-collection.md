@@ -22,6 +22,7 @@ To breifly explain each sub-system (box):
 * **Storage** is where the events live.  For the User Data Platform, this is in Redshift.
 
 <a name="pass" />
+
 ## What Gets Passed to the UDP
 
 The UDP measures _user actions_ and _user profile information_ as events.  An [**event**](https://github.com/snowplow/snowplow/wiki/Events-overview) is something that occurred in a particular point in time. Examples of events include:
@@ -85,6 +86,7 @@ To find out more about the concepts mentioned above and ultimately how to set up
 - [Iglu schema registry](https://github.com/snowplow/snowplow/wiki/Iglu-registry)
 
 <a name="pushing" />
+
 ## Pushing Data to the User Data Platform
 
 ### Trackers
@@ -107,6 +109,7 @@ In order for any data to get pushed to the User Data Platform, you'll need to in
 For specifics about what data should go into which field, see the [UDP tracker protocol](tracker-protocol)
 
 <a name="storing" />
+
 ## How Data is Stored in the User Data Platform
 
 The User Data Platform stores data in Redshift using [the standard structure](https://github.com/snowplow/snowplow/wiki/canonical-event-model) as set by Snowplow.  Some custom events are sent to Snowplow as custom unstructured events and as contexts, which are referenced in [Snowplow's Canonical Event Model](https://github.com/snowplow/snowplow/wiki/canonical-event-model#specific-unstruct-events-contexts).
