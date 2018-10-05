@@ -2,9 +2,9 @@
 
 **Table of Contents**
 1. [Architecture](#architecture)
-- [What Gets Passed to the UDP](#pass)
-- [Pushing Data to the User Data Platform](#pushing)
-- [How Data is Stored in the User Data Platform](#storing)
+2. [What Gets Passed to the UDP](#pass)
+3. [Pushing Data to the User Data Platform](#pushing)
+4. [How Data is Stored in the User Data Platform](#storing)
 
 <a name="architecture" />
 
