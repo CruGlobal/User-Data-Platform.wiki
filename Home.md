@@ -5,10 +5,3 @@ This wiki is the main source of documentation for the overall architecture, data
 
 More to come soon.
 If you have any questions, email [udp-support@cru.org](mailto:udp-support@cru.org).
-
-# Outline:
-* [[Introduction|Intro]]
-* [[Data Collection|Data-Collection]]
-* [[Data Storage|Data-Storage]]
-* [[Data Processing|Data-Processing]]
-* [[Data Outputs|Data-Outputs]]

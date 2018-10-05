@@ -9,9 +9,3 @@ Here is the latest diagram of the proposed system architecture (still to be upda
 
 ![UDP](images/2018/09/IMG_7306.JPG)
 *Anything with a red box around it are outputs, and the diagram starts with the box labeled 'system'.*
-
-## Up Next:
-* [[Data Collection|Data-Collection]]
-* [[Data Storage|Data-Storage]]
-* [[Data Processing|Data-Processing]]
-* [[Data Outputs|Data-Outputs]]

@@ -1,4 +1,12 @@
-## Snowplow authored events
+## Outline
+**Table of Contents**
+1. [Snowplow Authored Events](#sp)
+2. [Custom Events](#custom)
+3. [Further Reading](#reading)
+
+<a name="sp" />
+
+## Snowplow Authored Events
 
 Snowplow supports a large number of events "out of the box" (first class citizens), most of which are fairly standard in a web analytics context. Examples of events that we support include:
 
@@ -15,7 +23,9 @@ In general, each tracker will have a specific API call for tracking any events t
 
 » Read more about [Snowplow authored events](Snowplow-authored-events)
 
-## Custom events
+<a name="custom" />
+
+## Custom Events
 
 If you wish to track an event that Snowplow does not recognise as a first class citizen (i.e. one of the events listed above), then you can track them using either the generic *custom structured event* or *self-describing events* (also called *unstructured events*).
 
@@ -31,13 +41,8 @@ You may wish to track events on your website or application which are not direct
 
 » Read more about [custom events](Custom-events)
 
-## Further reading
+<a name="reading" />
 
-To find out more about the concepts mentioned above and ultimately how to set up custom events and send them to Snowplow pipeline, follow the links below.
+## Further Reading
 
-- [Snowplow authored events](Snowplow-authored-events)
-- [Custom events](Custom-events)
-- [Contexts overview](Contexts-overview)
-- [Event dictionary](Event-dictionary)
-- [Schema registry](Schema-registry)
-- [Iglu schema registry](Iglu-registry)
+To find out more about the concepts mentioned above and ultimately how to set up custom events and send them to Snowplow pipeline, follow the links in the sidebar.
