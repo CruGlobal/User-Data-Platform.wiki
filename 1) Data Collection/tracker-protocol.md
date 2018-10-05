@@ -1,6 +1,3 @@
-
-<a name="overview" />
-
 # Overview
 User Data Platform trackers fire _events_, which are either `GET` or `POST` requests of a [UDP collector](collectors), whenever an event on a website or application takes place. By appending events' parameters and values to the end of those `GET`  requests or adding them into the body of `POST` messages, trackers can pass data into the collectors, for processing by the User Data Platform.
 
