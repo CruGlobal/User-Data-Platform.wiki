@@ -1,7 +1,7 @@
 # Data Collection
 
 **Table of Contents**
-- [Architecture](#architecture)
+1. [Architecture](#architecture)
 - [What Gets Passed to the UDP](#pass)
 - [Pushing Data to the User Data Platform](#pushing)
 - [How Data is Stored in the User Data Platform](#storing)
@@ -112,4 +112,4 @@ For specifics about what data should go into which field, see the [UDP tracker p
 
 ## How Data is Stored in the User Data Platform
 
-The User Data Platform stores data in Redshift using [the standard structure](https://github.com/snowplow/snowplow/wiki/canonical-event-model) as set by Snowplow.  Some custom events are sent to Snowplow as custom unstructured events and as contexts, which are referenced in [Snowplow's Canonical Event Model](https://github.com/snowplow/snowplow/wiki/canonical-event-model#specific-unstruct-events-contexts).
+The User Data Platform stores data in Redshift using [the standard structure](https://github.com/snowplow/snowplow/wiki/Canonical-Event-Model) as set by Snowplow.  Some custom events are sent to Snowplow as custom unstructured events and as contexts, which are referenced in [Snowplow's Canonical Event Model](https://github.com/snowplow/snowplow/wiki/Canonical-Event-Model#specific-unstruct-events-contexts).

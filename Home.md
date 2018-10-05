@@ -7,8 +7,8 @@ More to come soon.
 If you have any questions, email [udp-support@cru.org](mailto:udp-support@cru.org).
 
 # Outline:
-* [[Introduction|0-intro]]
-* [[Data Collection|1-data-collection]]
-* [[Data Storage|2-data-storage]]
-* [[Data Processing|3-data-processing]]
-* [[Data Outputs|4-data-outputs]
+* [[Introduction|Intro]]
+* [[Data Collection|Data-Collection]]
+* [[Data Storage|Data-Storage]]
+* [[Data Processing|Data-Processing]]
+* [[Data Outputs|Data-Outputs]

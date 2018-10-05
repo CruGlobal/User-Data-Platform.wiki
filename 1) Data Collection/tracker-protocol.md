@@ -4,7 +4,7 @@
 # Overview
 User Data Platform trackers fire _events_, which are either `GET` or `POST` requests of a [UDP collector](collectors), whenever an event on a website or application takes place. By appending events' parameters and values to the end of those `GET`  requests or adding them into the body of `POST` messages, trackers can pass data into the collectors, for processing by the User Data Platform.
 
-The Tracker Protocol is the list of all the parameters that UDP trackers use when firing events to push data into the collectors. Each parameter maps onto one or more fields in the [UDP events table](https://github.com/snowplow/snowplow/wiki/canonical-event-model) employed in storage. Here we document which field in the [Snowplow events table](canonical-event-model) each parameter added to the query string maps onto.
+The Tracker Protocol is the list of all the parameters that UDP trackers use when firing events to push data into the collectors. Each parameter maps onto one or more fields in the [UDP events table](https://github.com/snowplow/snowplow/wiki/Canonical-Event-Model) employed in storage. Here we document which field in the [Snowplow events table](Canonical-Event-Model) each parameter added to the query string maps onto.
 
 Snowplow has been architected to be as easy as possible for developers to create their own alternative subsystems. This documentation should be used by anyone who would like to build their own tracker: by utilising the parameters documented here, the author of a new tracker can be confident that his / her tracker will work with the rest of the Snowplow stack, and be confident where the values associated with each parameter on every call will be available to query in Snowplow, whether that's in Hive or Infobright or another database.
 
@@ -23,4 +23,4 @@ In the [first part of this guide](#common), we cover the parameters in the Snowp
 
 
 # Data Standards
-* [Snowplow's Canonical Event Model](https://github.com/snowplow/snowplow/wiki/canonical-event-model)
+* [Snowplow's Canonical Event Model](https://github.com/snowplow/snowplow/wiki/Canonical-Event-Model)
