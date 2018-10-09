@@ -2,7 +2,7 @@
 **Table of Contents**
 1. [Overview](#overview)
 2. [Parameters to Adjust](#params)
-3. [Guidelines by Data Source](#guides)
+3. [Guidelines by Data Source](#reading)
   1. [Website Events](#web)
   2. [Mobile App Events](#mob)
   3. [Server Events](#srv)
@@ -69,7 +69,7 @@ Here's the list of [Snowplow's mobile SDKs](https://github.com/snowplow/snowplow
 
 | **Field**       | **Guideline** | **Example**    |
 |:----------------|:----------------|:---------------|
-| `page_url` | This should be a unique identifier of the location that this interaction occured. Follows the general structure of 'appname://action/context_about_where_it_hapened/and_any_other_hierarchical information'.  You can use the forward slashes to denote hierarchy of where the event occured.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
+| `page_url` | This should be a unique identifier of the location that this interaction occured. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occured.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
 | `app_id`        | For mobile apps, use the all-lowercase name of the app for the product, and append '-app' to the app name.  For all development traffic, always append '-dev' to the end of the resultant app_id. | 'missionhub-app', 'missionhub-app-dev' |
 | `platform`      | Always use 'mob' for website events. | 'mob'          |
 | `name_tracker`   | all-lowercase app name + tracker software version name  | 'godtools-ios'  |
@@ -94,7 +94,7 @@ Here are more specific instructions:
 
 | **Field**       | **Guideline** | **Example**    |
 |:----------------|:--------------|:---------------|
-| `page_url` | This should be a unique identifier of the location that this interaction occured. Follows the general structure of 'appname://action/context_about_where_it_hapened/and_any_other_hierarchical information'.  You can use the forward slashes to denote hierarchy of where the event occured.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
+| `page_url` | This should be a unique identifier of the location that this interaction occured. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occured.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
 | `app_id`   | Use the a human-readable all-lowercase name, and append '-srv'. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'adobecampaign-srv' OR 'adobecampaign-srv-dev' |
 | `platform`   | Always use 'srv' for server events.  | 'srv'  |
 | `name_tracker`| Human-readable tracker name, including the app name and code-base used for the tracker | 'ert-ruby'  |
