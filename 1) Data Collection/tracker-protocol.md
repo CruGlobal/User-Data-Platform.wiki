@@ -1,3 +1,14 @@
+## Outline
+**Table of Contents**
+1. [Overview](#overview)
+2. [Parameters to Adjust](#params)
+3. [Guidelines by Data Source](#guides)
+  1. [Website Events](#web)
+  2. [Mobile App Events](#mob)
+  3. [Server Events](#srv)
+
+<a name="overview" />
+
 ## Overview
 User Data Platform trackers fire _events_, which are either `GET` or `POST` requests of a [UDP collector](collectors), whenever an event on a digital tool (i.e. website, app, server) takes place. By appending events' parameters and values to the end of those `GET` requests or adding them into the body of `POST` messages, trackers can pass data into the collectors, for processing by the User Data Platform.
 
@@ -8,6 +19,8 @@ This documentation should be used by anyone who would like to push data to the U
 **In general, any tracker should follow [Snowplow's Tracker Protocol](https://github.com/snowplow/snowplow/wiki/snowplow-tracker-protocol). With every event, the `page_url` field is the most important to be populated consistently, as this is a primary field that is used to estimate a person's placement on their scale of belief.**
 
  This documentation provides greater detail about where certain non-automaticly-collected data should be added to any tracker.
+
+ <a name="params" />
 
 ## Parameters to Adjust
 Here is a list of all the parameters that have UDP-specific instructions, depending on the source of the data.
@@ -26,8 +39,12 @@ Here is a list of all the parameters that have UDP-specific instructions, depend
 | `se_property`   | text     | A property associated with the object of the action | No | 'HD', 'large' |
 | `se_value`      | decimal  | A value associated with the event / action e.g. the value of goods added-to-basket | No | 9.99 |
 
+<a name="guides" />
+
 ## Guidelines by Data-Source
 Each type of data source has distinct requirements for data as it's being pushed to the User Data Platform.  Here is a breakdown of the User Data Platform-specific isntructions for each field.
+
+<a name="web" />
 
 ### Website Events
 All website tracking should leverage [pre-existing trackers](https://github.com/snowplow/snowplow/tree/master/1-trackers) provided by Snowplow when possible and follow their standard tracking structure.  The JS tracker is the preferred method for web event tracking because it has many options for collecting a significant amount of data automatically.
@@ -43,6 +60,8 @@ Most events tracked by the website tracker are pageview events.  You can also tr
 In the event that you want to send more or more detailed data with a pageview or other pre-existing event, there are two options:  **Structured Events and Contexts**.  You'll find more information on these in the [UDP event documentation](events).
 
 Ad URL parameter tracking is also possible.  Either follow [Google's Campaign URL Builder guidelines](https://ga-dev-tools.appspot.com/campaign-url-builder/) or Adobe Analytics Campaign URL guidelines.  You may also use the structured event parameters for additional context with each pageview, or if you need to capture more data with each event, [contact us](mailto:udp-support@cru.org) to discuss building a custom unstruct event or custom context.  We can capture any desired data strcuture using one of these methods.
+
+<a name="mob" />
 
 ### Mobile App Events
 Unlike websites, mobile app development is less standardized, and so mobile app trackers track less data automatically.
@@ -61,6 +80,8 @@ Here's the list of [Snowplow's mobile SDKs](https://github.com/snowplow/snowplow
 | `se_label`      | The object of the action e.g. an article name, the ID of the video played, or the SKU of a product added-to-basket | 'pbz00123' |
 | `se_property`   | A property associated with the object of the action | 'HD', 'large' |
 | `se_value`      | A value associated with the event or action e.g. the value of goods added-to-basket | 9.99 |
+
+<a name="srv" />
 
 ### Server Events
 Some events that are submitted to the User Data Platform are submitted via server-side application tracking.  These may include _code-base level trackers_ or _custom built trackers_.  The general principle for each event is to give the context of where the event occured in the `page_url` field, and use the `userid` to indicate the user who took the action, not a system identifier.  Again, the
