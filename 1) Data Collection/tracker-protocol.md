@@ -30,7 +30,7 @@ Here is a list of all the parameters that have UDP-specific instructions, depend
 | `app_id`   | text | Application ID. | Yes | 'angry-birds'  |
 | `platform`   | text  | Platform  | Yes  | 'web'  |
 | `event`         | text     | The type of event recorded | Yes | 'page_view'    |
-| `user_id`       | text     | Unique ID set by business | No | 'jon.doe@email.com' |
+| `user_id`       | text     | Unique ID set by business | No | '32425' |
 | `page_url`      | text     | The page URL    | Yes       | 'http://www.example.com'|
 | `page_title`    | text     | Web page title  | No        | 'Using ChartIO to visualize and interrogate Snowplow data - Snowplow Analytics' |
 | `se_category`   | text     | Category of event | No     | 'ecomm', 'video' |
