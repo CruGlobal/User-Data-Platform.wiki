@@ -69,12 +69,12 @@ Here's the list of [Snowplow's mobile SDKs](https://github.com/snowplow/snowplow
 
 | **Field**       | **Guideline** | **Example**    |
 |:----------------|:----------------|:---------------|
-| `page_url` | This should be a unique identifier of the location that this interaction occured. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occured.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
-| `app_id`        | For mobile apps, use the all-lowercase name of the app for the product, and append '-app' to the app name.  For all development traffic, always append '-dev' to the end of the resultant app_id. | 'missionhub-app', 'missionhub-app-dev' |
+| `page_url` | This should be a unique identifier of the location that this interaction occurred. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occurred.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
+| `app_id`        | For mobile apps, use the all-lowercase name of the app for the product.  For all development traffic, always append '-dev' to the end of the resultant app_id. | 'missionhub', 'missionhub-dev' |
 | `platform`      | Always use 'mob' for website events. | 'mob'          |
 | `name_tracker`   | all-lowercase app name + tracker software version name  | 'godtools-ios'  |
-| `user_id`   | Always put the most authoritative user identifier in this field, and use the custom context for Cru IDs to capture all other user identifiers with each event.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. |  'jon.doe@email.com' |
-| `page_title`   | Populate this field with any description of the page or screen where the action occured  | 'Contact Information Screen'  |
+| `user_id`   | Always put the most authoritative user identifier in this field, and use the custom context for Cru IDs to capture all other user identifiers with each event.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. |  '32425' |
+| `page_title`   | Populate this field with any description of the page or screen where the action occurred  | 'Contact Information Screen'  |
 | `se_category`   | What category does this action fall in? | 'ecomm', 'video' |
 | `se_action`     | The name or description of what action was taken by the user | 'add-to-basket', 'play-video' |
 | `se_label`      | The object of the action e.g. an article name, the ID of the video played, or the SKU of a product added-to-basket | 'pbz00123' |
@@ -84,21 +84,21 @@ Here's the list of [Snowplow's mobile SDKs](https://github.com/snowplow/snowplow
 <a name="srv" />
 
 ### Server Events
-Some events that are submitted to the User Data Platform are submitted via server-side application tracking.  These may include _code-base level trackers_ or _custom built trackers_.  The general principle for each event is to give the context of where the event occured in the `page_url` field, and use the `userid` to indicate the user who took the action, not a system identifier.  Again, the
+Some events that are submitted to the User Data Platform are submitted via server-side application tracking.  These may include _code-base level trackers_ or _custom built trackers_.  The general principle for each event is to give the context of where the event occurred in the `page_url` field, and use the `userid` to indicate the user who took the action, not a system identifier.  Again, the
 
 While any Snowplow tracker has the ability to track pageviews or screenviews, server interactions or transactions by users are different from pageviews on content.  If an interaction can't clearly be described as a pageview or screenview, actions taken by users can generally be described using the 'struct' event parameters.  These are the 5 fields that have the prefix `se_`.
 
-If you are unable to fit all the information you would like to track using the 'struct' event parameters, please [contact us](mailto:udp-support@cru.org) about using the _unstructurd event_ format to describe the interaction instead.  If the interaction logged by a server-side application is specifically a pageview on content, please follow the general structure outlined in the appropriate tracker documentation to mimic website events or mobile app events.
+If you are unable to fit all the information you would like to track using the 'struct' event parameters, please [contact us](mailto:udp-support@cru.org) about using the _unstructured event_ format to describe the interaction instead.  If the interaction logged by a server-side application is specifically a pageview on content, please follow the general structure outlined in the appropriate tracker documentation to mimic website events or mobile app events.
 
 Here are more specific instructions:
 
 | **Field**       | **Guideline** | **Example**    |
 |:----------------|:--------------|:---------------|
 | `page_url` | This should be a unique identifier of the location that this interaction occured. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occured.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
-| `app_id`   | Use the a human-readable all-lowercase name, and append '-srv'. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'adobecampaign-srv' OR 'adobecampaign-srv-dev' |
+| `app_id`   | Use the a human-readable all-lowercase name. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'adobecampaign' OR 'adobecampaign-dev' |
 | `platform`   | Always use 'srv' for server events.  | 'srv'  |
 | `name_tracker`| Human-readable tracker name, including the app name and code-base used for the tracker | 'ert-ruby'  |
-| `user_id`     | Always put the most authoritative user identifier in this field, and use the custom context for Cru IDs to capture all user identifiers with each event.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. | 'jon.doe@email.com' |
+| `user_id`     | Always put the most authoritative user identifier in this field, and use the custom context for Cru IDs to capture all user identifiers with each event.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. | '32425' |
 | `page_title`   | Populate this field with any description of the page or screen where the action occured  | 'Contact Information Screen'  |
 | `se_category`   | What category does this action fall in? | 'ecomm', 'video' |
 | `se_action`     | The name or description of what action was taken by the user | 'add-to-basket', 'play-video' |
