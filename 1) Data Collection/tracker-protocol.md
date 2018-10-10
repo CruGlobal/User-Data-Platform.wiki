@@ -53,9 +53,9 @@ Most events tracked by the website tracker are pageview events.  You can also tr
 
 | **Field**       | **Guideline** | **Example**    |
 |:----------------|:----------------|:---------------|
-| `app_id`   | Use the website URL, and append '-web'. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'www.everystudent.com-web' OR 'www.everystudent.com-web-dev'  |
+| `app_id`   | Use the website URL, and append '-web'. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'www.everystudent.com' OR 'www.everystudent.com-dev'  |
 | `platform` | Always use 'web' for website events.  | 'web'  |
-| `user_id` | Always put the most authoritative user identifier in this field, and use the custom context for Cru IDs to capture all other user identifiers with each event.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. |  'jon.doe@email.com' |
+| `user_id` | Always put the most authoritative user identifier in this field, and use the custom context for Cru IDs to capture all other user identifiers with each event.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. |  '32425' |
 
 In the event that you want to send more or more detailed data with a pageview or other pre-existing event, there are two options:  **Structured Events and Contexts**.  You'll find more information on these in the [UDP event documentation](events).
 
