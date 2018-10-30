@@ -2,7 +2,7 @@
 **Table of Contents**
 1. [Overview](#overview)
 2. [Identity Information](#ids)
-2. [Parameters to Adjust](#params)
+2. [Behavior Parameters to Adjust](#params)
 3. [Guidelines by Data Source](#reading)
   1. [Website Events](#web)
   2. [Mobile App Events](#mob)
@@ -30,7 +30,7 @@ This documentation should be used by anyone who would like to push data to the U
 
  <a name="params" />
 
-## Parameters to Adjust
+## Behavior Parameters to Adjust
 Here is a list of all the parameters that have UDP-specific instructions, depending on the source of the data.
 
 | **Field**       | **Type** | **Description** | **Reqd?** | **Example**    |
@@ -38,7 +38,6 @@ Here is a list of all the parameters that have UDP-specific instructions, depend
 | `app_id`   | text | Application ID. | Yes | 'angry-birds'  |
 | `platform`   | text  | Platform  | Yes  | 'web'  |
 | `event`         | text     | The type of event recorded | Yes | 'page_view'    |
-| `user_id`       | text     | Unique ID set by business | No | '32425' |
 | `page_url`      | text     | The page URL    | Yes       | 'http://www.example.com'|
 | `page_title`    | text     | Web page title  | No        | 'Using ChartIO to visualize and interrogate Snowplow data - Snowplow Analytics' |
 | `se_category`   | text     | Category of event | No     | 'ecomm', 'video' |
@@ -63,7 +62,6 @@ Most events tracked by the website tracker are pageview events.  You can also tr
 |:----------------|:----------------|:---------------|
 | `app_id`   | Use the website URL, and append '-web'. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'www.everystudent.com' OR 'www.everystudent.com-dev'  |
 | `platform` | Always use 'web' for website events.  | 'web'  |
-| `user_id` | Do not populate this field.  Instead, use the org_cru_id context.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. |  '32425' |
 
 In the event that you want to send more or more detailed data with a pageview or other pre-existing event, there are two options:  **Structured Events and Contexts**.  You'll find more information on these in the [UDP event documentation](events).
 
@@ -80,8 +78,7 @@ Here's the list of [Snowplow's mobile SDKs](https://github.com/snowplow/snowplow
 | `page_url` | This should be a unique identifier of the location that this interaction occurred. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occurred.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
 | `app_id`        | For mobile apps, use the all-lowercase name of the app for the product.  For all development traffic, always append '-dev' to the end of the resultant app_id. | 'missionhub', 'missionhub-dev' |
 | `platform`      | Always use 'mob' for website events. | 'mob'          |
-| `name_tracker`   | all-lowercase app name + tracker software version name  | 'godtools-ios'  |
-| `user_id`   | Do not populate this field.  Instead, use the org_cru_id context.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. |  '32425' |
+| `name_tracker`   | Human-readable tracker name, including the app name and code-base used for the tracker.  all-lowercase app name + tracker-type  | 'godtools-ios' or 'godtools-android'  |
 | `page_title`   | Populate this field with any description of the page or screen where the action occurred  | 'Contact Information Screen'  |
 | `se_category`   | What category does this action fall in? | 'ecomm', 'video' |
 | `se_action`     | The name or description of what action was taken by the user | 'add-to-basket', 'play-video' |
@@ -105,8 +102,7 @@ Here are more specific instructions:
 | `page_url` | This should be a unique identifier of the location that this interaction occured. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occured.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
 | `app_id`   | Use the a human-readable all-lowercase name. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'adobecampaign' OR 'adobecampaign-dev' |
 | `platform`   | Always use 'srv' for server events.  | 'srv'  |
-| `name_tracker`| Human-readable tracker name, including the app name and code-base used for the tracker | 'ert-ruby'  |
-| `user_id`     | Do not populate this field.  Instead, use the org_cru_id context.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. | '32425' |
+| `name_tracker`| Human-readable tracker name, including the app name and code-base used for the tracker. all-lowercase app name + tracker-type | 'ert-ruby'  |
 | `page_title`   | Populate this field with any description of the page or screen where the action occured  | 'Contact Information Screen'  |
 | `se_category`   | What category does this action fall in? | 'ecomm', 'video' |
 | `se_action`     | The name or description of what action was taken by the user | 'add-to-basket', 'play-video' |
