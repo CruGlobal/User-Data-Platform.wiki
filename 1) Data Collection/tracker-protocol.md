@@ -1,6 +1,7 @@
 ## Outline
 **Table of Contents**
 1. [Overview](#overview)
+2. [Identity Information](#ids)
 2. [Parameters to Adjust](#params)
 3. [Guidelines by Data Source](#reading)
   1. [Website Events](#web)
@@ -19,6 +20,13 @@ This documentation should be used by anyone who would like to push data to the U
 **In general, any tracker should follow [Snowplow's Tracker Protocol](https://github.com/snowplow/snowplow/wiki/snowplow-tracker-protocol). With every event, the `page_url` field is the most important to be populated consistently, as this is a primary field that is used to estimate a person's placement on their scale of belief.**
 
  This documentation provides greater detail about where certain non-automaticly-collected data should be added to any tracker.
+
+<a name = "ids" />
+
+ ## Identity Information
+ With every event, all user identifiers should be submitted via the Org Cru IDS context.  You can find more information on [contexts here](https://github.com/snowplow/snowplow/wiki/Contexts-overview).
+
+ Here's [the structure](https://s3.amazonaws.com/cru-iglu/schemas/org.cru/ids/jsonschema/1-0-3) to follow for the Org Cru ID context.
 
  <a name="params" />
 
@@ -55,7 +63,7 @@ Most events tracked by the website tracker are pageview events.  You can also tr
 |:----------------|:----------------|:---------------|
 | `app_id`   | Use the website URL, and append '-web'. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'www.everystudent.com' OR 'www.everystudent.com-dev'  |
 | `platform` | Always use 'web' for website events.  | 'web'  |
-| `user_id` | Always put the most authoritative user identifier in this field, and use the custom context for Cru IDs to capture all other user identifiers with each event.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. |  '32425' |
+| `user_id` | Do not populate this field.  Instead, use the org_cru_id context.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. |  '32425' |
 
 In the event that you want to send more or more detailed data with a pageview or other pre-existing event, there are two options:  **Structured Events and Contexts**.  You'll find more information on these in the [UDP event documentation](events).
 
@@ -73,7 +81,7 @@ Here's the list of [Snowplow's mobile SDKs](https://github.com/snowplow/snowplow
 | `app_id`        | For mobile apps, use the all-lowercase name of the app for the product.  For all development traffic, always append '-dev' to the end of the resultant app_id. | 'missionhub', 'missionhub-dev' |
 | `platform`      | Always use 'mob' for website events. | 'mob'          |
 | `name_tracker`   | all-lowercase app name + tracker software version name  | 'godtools-ios'  |
-| `user_id`   | Always put the most authoritative user identifier in this field, and use the custom context for Cru IDs to capture all other user identifiers with each event.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. |  '32425' |
+| `user_id`   | Do not populate this field.  Instead, use the org_cru_id context.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. |  '32425' |
 | `page_title`   | Populate this field with any description of the page or screen where the action occurred  | 'Contact Information Screen'  |
 | `se_category`   | What category does this action fall in? | 'ecomm', 'video' |
 | `se_action`     | The name or description of what action was taken by the user | 'add-to-basket', 'play-video' |
@@ -98,7 +106,7 @@ Here are more specific instructions:
 | `app_id`   | Use the a human-readable all-lowercase name. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'adobecampaign' OR 'adobecampaign-dev' |
 | `platform`   | Always use 'srv' for server events.  | 'srv'  |
 | `name_tracker`| Human-readable tracker name, including the app name and code-base used for the tracker | 'ert-ruby'  |
-| `user_id`     | Always put the most authoritative user identifier in this field, and use the custom context for Cru IDs to capture all user identifiers with each event.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. | '32425' |
+| `user_id`     | Do not populate this field.  Instead, use the org_cru_id context.  [Contact us](mailto:udp-support@cru.org) if you have questions about how to do this. | '32425' |
 | `page_title`   | Populate this field with any description of the page or screen where the action occured  | 'Contact Information Screen'  |
 | `se_category`   | What category does this action fall in? | 'ecomm', 'video' |
 | `se_action`     | The name or description of what action was taken by the user | 'add-to-basket', 'play-video' |
