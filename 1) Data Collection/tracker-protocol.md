@@ -35,7 +35,7 @@ Here is a list of all the parameters that have UDP-specific instructions, depend
 
 | **Field**       | **Type** | **Description** | **Reqd?** | **Example**    |
 |:----------------|:---------|:----------------|:----------|:---------------|
-| `app_id`   | text | Application ID. | Yes | 'angry-birds'  |
+| `app_id`   | text | Application ID. | Yes | 'angry_birds'  |
 | `platform`   | text  | Platform  | Yes  | 'web'  |
 | `event`         | text     | The type of event recorded | Yes | 'page_view'    |
 | `page_url`      | text     | The page URL    | Yes       | 'http://www.example.com'|
@@ -76,7 +76,7 @@ Here's the list of [Snowplow's mobile SDKs](https://github.com/snowplow/snowplow
 | **Field**       | **Guideline** | **Example**    |
 |:----------------|:----------------|:---------------|
 | `page_url` | This should be a unique identifier of the location that this interaction occurred. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occurred.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
-| `app_id`        | For mobile apps, use the all-lowercase name of the app for the product.  For all development traffic, always append '-dev' to the end of the resultant app_id. | 'missionhub', 'missionhub-dev' |
+| `app_id`        | For mobile apps, use the snake_case name of the app, lowercase replcaing spaces with underscores.  For all development traffic, always append '-dev' to the end of the resultant app_id. | 'my_cru', 'my_cru-dev' |
 | `platform`      | Always use 'mob' for website events. | 'mob'          |
 | `name_tracker`   | Human-readable tracker name, including the app name and code-base used for the tracker.  all-lowercase app name + tracker-type  | 'godtools-ios' or 'godtools-android'  |
 | `page_title`   | Populate this field with any description of the page or screen where the action occurred  | 'Contact Information Screen'  |
@@ -100,7 +100,7 @@ Here are more specific instructions:
 | **Field**       | **Guideline** | **Example**    |
 |:----------------|:--------------|:---------------|
 | `page_url` | This should be a unique identifier of the location that this interaction occured. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occured.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
-| `app_id`   | Use the a human-readable all-lowercase name. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'adobecampaign' OR 'adobecampaign-dev' |
+| `app_id`   | Use a human-readable snake_case name, lowercase replcaing spaces with underscores.  For all development traffic, always append '-dev' to the end of the resultant app_id. | 'summer_missions', 'summer_missions-dev' |
 | `platform`   | Always use 'srv' for server events.  | 'srv'  |
 | `name_tracker`| Human-readable tracker name, including the app name and code-base used for the tracker. all-lowercase app name + tracker-type | 'ert-ruby'  |
 | `page_title`   | Populate this field with any description of the page or screen where the action occured  | 'Contact Information Screen'  |
