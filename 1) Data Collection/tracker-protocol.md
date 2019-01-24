@@ -35,7 +35,7 @@ Here is a list of all the parameters that have UDP-specific instructions, depend
 
 | **Field**       | **Type** | **Description** | **Reqd?** | **Example**    |
 |:----------------|:---------|:----------------|:----------|:---------------|
-| `app_id`   | text | Application ID. | Yes | 'angry-birds'  |
+| `app_id`   | text | Application ID. | Yes | 'angry_birds'  |
 | `platform`   | text  | Platform  | Yes  | 'web'  |
 | `event`         | text     | The type of event recorded | Yes | 'page_view'    |
 | `page_url`      | text     | The page URL    | Yes       | 'http://www.example.com'|
