@@ -15,7 +15,7 @@ User Data Platform trackers fire _events_, which are either `GET` or `POST` requ
 
 The **UDP Tracker Protocol** is the list of all the parameters that UDP trackers use when firing events to push data into the collectors. Each parameter maps onto one or more fields in the **UDP events table** employed in storage. Here we document which field in the UDP events table each parameter added to the query string maps onto.
 
-This documentation should be used by anyone who would like to push data to the User Data Platform using a non-standard tracker or by building their own.  By utilising the parameters documented here, the individual setting up their tracker can be confident that their tracker will work with the rest of the User Data Platform, and be confident where the values associated with each parameter on every call will be available to be analyzed in the User Data Platform.
+This documentation should be used by anyone who would like to push data to the User Data Platform using a non-standard tracker or by building their own.  By utilizing the parameters documented here, the individual setting up their tracker can be confident that their tracker will work with the rest of the User Data Platform, and be confident where the values associated with each parameter on every call will be available to be analyzed in the User Data Platform.
 
 **In general, any tracker should follow [Snowplow's Tracker Protocol](https://github.com/snowplow/snowplow/wiki/snowplow-tracker-protocol). With every event, the `page_url` field is the most important to be populated consistently, as this is a primary field that is used to estimate a person's placement on their scale of belief.**
 
@@ -75,10 +75,10 @@ Here's the list of [Snowplow's mobile SDKs](https://github.com/snowplow/snowplow
 
 | **Field**       | **Guideline** | **Example**    |
 |:----------------|:----------------|:---------------|
-| `page_url` | This should be a unique identifier of the location that this interaction occurred. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occurred.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
-| `app_id`        | For mobile apps, use the all-lowercase name of the app for the product.  For all development traffic, always append '-dev' to the end of the resultant app_id. | 'missionhub', 'missionhub-dev' |
-| `platform`      | Always use 'mob' for website events. | 'mob'          |
-| `name_tracker`   | Human-readable tracker name, including the app name and code-base used for the tracker.  all-lowercase app name + tracker-type  | 'godtools-ios' or 'godtools-android'  |
+| `page_url` | This should be a unique identifier of the location that this interaction occurred. Follows the general structure of 'app_id://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occurred.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
+| `app_id`        | For mobile apps, use the snake_case name of the app for the product.  For all development traffic, always append '-dev' to the end of the resultant app_id. | 'missionhub', 'missionhub-dev' |
+| `platform`      | Always use 'mob' for mobile events. | 'mob'          |
+| `name_tracker`   | Human-readable tracker name, including the app_id and code-base used for the tracker.  app_id + tracker-type  | 'missionhub-ios' or 'missionhub-android'  |
 | `page_title`   | Populate this field with any description of the page or screen where the action occurred  | 'Contact Information Screen'  |
 | `se_category`   | What category does this action fall in? | 'ecomm', 'video' |
 | `se_action`     | The name or description of what action was taken by the user | 'add-to-basket', 'play-video' |
@@ -99,11 +99,11 @@ Here are more specific instructions:
 
 | **Field**       | **Guideline** | **Example**    |
 |:----------------|:--------------|:---------------|
-| `page_url` | This should be a unique identifier of the location that this interaction occured. Follows the general structure of 'appname://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occured.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
-| `app_id`   | Use the a human-readable all-lowercase name. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'adobecampaign' OR 'adobecampaign-dev' |
+| `page_url` | This should be a unique identifier of the location that this interaction occurred. Follows the general structure of 'app_id://action/ context_about_where_it_hapened/ and_any_other_hierarchical_information'.  You can use the forward slashes to denote hierarchy of where the event occurred.  | 'missionhub://placement/self-selected/1' OR 'soularium://action/Image_Selection/Deselected'  |
+| `app_id`   | Use the a human-readable snake_case name. For all development traffic, always append '-dev' to the end of the resultant app_id. | 'adobe_campaign' OR 'adobe_campaign-dev' |
 | `platform`   | Always use 'srv' for server events.  | 'srv'  |
-| `name_tracker`| Human-readable tracker name, including the app name and code-base used for the tracker. all-lowercase app name + tracker-type | 'ert-ruby'  |
-| `page_title`   | Populate this field with any description of the page or screen where the action occured  | 'Contact Information Screen'  |
+| `name_tracker`| Human-readable tracker name, including the app_id and code-base used for the tracker. app_id + tracker-type | 'ert-ruby'  |
+| `page_title`   | Populate this field with any description of the page or screen where the action occurred  | 'Contact Information Screen'  |
 | `se_category`   | What category does this action fall in? | 'ecomm', 'video' |
 | `se_action`     | The name or description of what action was taken by the user | 'add-to-basket', 'play-video' |
 | `se_label`      | The object of the action e.g. an article name, the ID of the video played, or the SKU of a product added-to-basket | 'pbz00123' |
