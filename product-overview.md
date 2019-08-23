@@ -12,9 +12,9 @@ Help digital strategy owners programmatically deliver relevant, personalized, an
 
 ## Core Deliverables:
 
-### User Profile and Behavior Collection & Integration
+### User Behavior and Profile Data Collection & Integration
 
-* Integrate user data from across the organization for a 360º view of the user’s engagement with Cru.
+* Collect & integrate user data from across the organization for a 360º view of the user’s engagement with Cru.
 
 ### Audience Segmentation & Analysis
 
